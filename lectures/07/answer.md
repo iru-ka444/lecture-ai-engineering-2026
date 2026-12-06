@@ -6,7 +6,11 @@
 
 - STEP 3 の plan の最後の行：  + website_bucket_name        = (known after apply)
 
-- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：# aws_lambda_function.chat will be created
+- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
+
+
+```text
+# aws_lambda_function.chat will be created
   + resource "aws_lambda_function" "chat" {
       + architectures                  = (known after apply)
       + arn                            = (known after apply)
@@ -53,19 +57,15 @@
 
       + tracing_config (known after apply)
     }
-
-
-```text
-
 ```
 
 - STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
 - STEP 4 の `cloudfront_distribution_id`：cloudfront_distribution_id = "E17C6TMLJ7V0CG"
 - STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：Bedrock response: {"output": {"message": {"content": [{"text": "こんにちは！今日はどんなことをお手伝いできますか？何か質問がありますか、それともただ挨拶を交わしたいだけですか？😊"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 4, "outputTokens": 37, "totalTokens": 41, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+Bedrock response: {"output": {"message": {"content": [{"text": "こんにちは！今日はどんなことをお手伝いできますか？何か質問がありますか、それともただ挨拶を交わしたいだけですか？😊"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 4, "outputTokens": 37, "totalTokens": 41, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
 ```
 
 - 気づき・疑問：
